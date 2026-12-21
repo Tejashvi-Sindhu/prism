@@ -1,0 +1,14 @@
+services:
+  prism:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODELS: "${GEMINI_MODELS:-gemini-3.5-flash-lite}"
+      MAX_OUTPUT_TOKENS: "${MAX_OUTPUT_TOKENS:-320}"
+      CPU_THREADS: "${CPU_THREADS:-3}"
+    volumes:
+      - workspace:/app/data-gemini
+volumes:
+  workspace:
